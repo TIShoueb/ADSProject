@@ -28,6 +28,13 @@ class FullAdderTester extends AnyFlatSpec with ChiselScalatestTester {
            *...
            *TODO: Insert your test cases
            */
+          for (a <- 0 to 1; b <- 0 to 1; ci <- 0 to 1) {    // a b ci all 1 bit, so 0,1 is the possible range
+              dut.io.a.poke(a.U)
+              dut.io.b.poke(b.U)
+              dut.io.ci.poke(ci.U)
+              dut.io.s.expect((a ^ b ^ ci).U) // sum is XOR of a, b and carry in
+              dut.io.co.expect(((a & b) | (b & ci) | (a & ci)).U) // carry out is OR of all AND combinations
+            }
 
         }
     } 

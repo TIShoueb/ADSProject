@@ -28,6 +28,12 @@ class HalfAdderTester extends AnyFlatSpec with ChiselScalatestTester {
            *...
            *TODO: Insert your test cases
            */
+          for (a <- 0 to 1; b <- 0 to 1) {    // a b both 1 bit, so 0,1 is the possible range
+              dut.io.a.poke(a.U)
+              dut.io.b.poke(b.U)
+              dut.io.s.expect((a ^ b).U)
+              dut.io.co.expect((a & b).U)
+            }
 
         }
     } 

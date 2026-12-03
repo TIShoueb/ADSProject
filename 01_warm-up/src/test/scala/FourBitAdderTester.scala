@@ -36,7 +36,17 @@ class FourBitAdderTester extends AnyFlatSpec with ChiselScalatestTester {
       /*
        * TODO: Insert your test cases
        */  
-        
+        for (a <- 0 to 15; b <- 0 to 15) {  
+          dut.io.a.poke(a.U)
+          dut.io.b.poke(b.U)
+          if (a + b > 15) {        // if a+b =16, 5'b10000: sum = 4'b000, carry out = 1, so subtract by 16
+            dut.io.s.expect((a + b - 16).U)
+            dut.io.co.expect(1.U)
+          } else {
+            dut.io.s.expect((a + b).U)
+            dut.io.co.expect(0.U)
+          }
+        }  
       
     } 
   }
