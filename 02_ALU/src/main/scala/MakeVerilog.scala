@@ -13,7 +13,7 @@ import org.scalatest.flatspec.AnyFlatSpec
 
 import Assignment02._
 
-
+//emitVerilog is cisel provided function to generate verilog code from chisel code.
 object Verilog_Gen extends App {
-  emitVerilog(new ALU, Array("--target-dir", "generated-src"))
+  emitVerilog(new ALU, Array("--target-dir", "generated-src")) // target directory is the output directory, folder name: generated-src 
 }
